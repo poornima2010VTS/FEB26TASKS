@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript 50 Tasks – Single Page</title>
+<style>
+body { font-family: Arial; line-height: 1.6; }
+section { border: 1px solid #ccc; padding: 15px; margin: 15px 0; }
+h2 { color: darkblue; }
+.box { width:100px; height:100px; background:orange; margin:5px; }
+.modal { display:none; position:fixed; inset:0; background:#0008; }
+.modal-content { background:white; padding:20px; margin:100px auto; width:200px; }
+.active { background:yellow; }
+</style>
+</head>
+
+<body>
+
+<h1>JavaScript 50 Independent Tasks</h1>
+
+<!-- 1 -->
+<section>
+<h2>1. Toggle Sidebar</h2>
+<button onclick="sidebar.style.display=sidebar.style.display==='none'?'block':'none'">Toggle</button>
+<div id="sidebar" style="display:none;background:#ddd;width:150px">Sidebar</div>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. Highlight Selected Menu</h2>
+<ul>
+<li onclick="selectItem(this)">Home</li>
+<li onclick="selectItem(this)">About</li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. Show / Hide Dropdown</h2>
+<button onclick="drop.style.display=drop.style.display==='none'?'block':'none'">Menu</button>
+<div id="drop" style="display:none">Dropdown</div>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. Close Other Dropdown</h2>
+<button onclick="openDrop('d1')">Menu 1</button>
+<button onclick="openDrop('d2')">Menu 2</button>
+<div id="d1">Dropdown 1</div>
+<div id="d2">Dropdown 2</div>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. Tooltip</h2>
+<span title="Tooltip text">Hover me</span>
+</section>
+
+<!-- 6 -->
+<section>
+<h2>6. Mouse Enter / Leave</h2>
+<div class="box" onmouseenter="alert('Mouse Enter')" onmouseleave="alert('Mouse Leave')"></div>
+</section>
+
+<!-- 7 -->
+<section>
+<h2>7. Accordion</h2>
+<button onclick="acc.style.display=acc.style.display==='none'?'block':'none'">Toggle</button>
+<p id="acc" style="display:none">Accordion Content</p>
+</section>
+
+<!-- 8 -->
+<section>
+<h2>8. Open / Close Modal</h2>
+<button onclick="modal.style.display='block'">Open</button>
+<div class="modal" id="modal">
+  <div class="modal-content">
+    Modal
+    <button onclick="modal.style.display='none'">Close</button>
+  </div>
+</div>
+</section>
+
+<!-- 9 -->
+<section>
+<h2>9. Close Modal on Outside Click</h2>
+<div class="modal" onclick="this.style.display='none'" style="display:block">
+<div class="modal-content" onclick="event.stopPropagation()">Click Outside</div>
+</div>
+</section>
+
+<!-- 10 -->
+<section>
+<h2>10. Disable Background Click</h2>
+<p style="pointer-events:none">Background Disabled</p>
+</section>
+
+<!-- 11 -->
+<section>
+<h2>11. Grid / List Toggle</h2>
+<button onclick="item.style.display=item.style.display==='block'?'inline':'block'">Toggle</button>
+<div id="item">Item</div>
+</section>
+
+<!-- 12 -->
+<section>
+<h2>12. Active Tab</h2>
+<button onclick="this.classList.toggle('active')">Tab</button>
+</section>
+
+<!-- 13 -->
+<section>
+<h2>13. Switch Content</h2>
+<button onclick="content.innerHTML='Tab Content'">Show</button>
+<p id="content"></p>
+</section>
+
+<!-- 14 -->
+<section>
+<h2>14. Back to Top</h2>
+<button onclick="scrollTo(0,0)">Top</button>
+</section>
+
+<!-- 15 -->
+<section>
+<h2>15. Header Change on Scroll</h2>
+<script>
+window.addEventListener("scroll",()=>document.body.style.background="#eef");
+</script>
+</section>
+
+<!-- 16 -->
+<section>
+<h2>16. Add Item</h2>
+<input id="addItem"><button onclick="list.innerHTML+=`<li>${addItem.value}</li>`">Add</button>
+<ul id="list"></ul>
+</section>
+
+<!-- 17 -->
+<section>
+<h2>17. Remove Item</h2>
+<ul><li onclick="this.remove()">Click to remove</li></ul>
+</section>
+
+<!-- 18 -->
+<section>
+<h2>18. Edit Item</h2>
+<ul><li onclick="this.textContent=prompt('Edit')">Click to edit</li></ul>
+</section>
+
+<!-- 19 -->
+<section>
+<h2>19. Count Items</h2>
+<button onclick="alert(document.querySelectorAll('li').length)">Count</button>
+</section>
+
+<!-- 20 -->
+<section>
+<h2>20. Empty List Message</h2>
+<button onclick="alert(document.querySelectorAll('li').length===0?'Empty':'Not Empty')">Check</button>
+</section>
+
+<!-- 21 -->
+<section>
+<h2>21. Filter List</h2>
+<input onkeyup="filterList(this.value)">
+<ul id="fList"><li>Apple</li><li>Banana</li></ul>
+</section>
+
+<!-- 22 -->
+<section>
+<h2>22. Sort List</h2>
+<button onclick="sortList()">Sort</button>
+</section>
+
+<!-- 23 -->
+<section>
+<h2>23. Reverse Sort</h2>
+<button onclick="reverseList()">Reverse</button>
+</section>
+
+<!-- 24 -->
+<section>
+<h2>24. Count Filtered</h2>
+<button onclick="alert([...fList.children].filter(li=>li.style.display!='none').length)">Count</button>
+</section>
+
+<!-- 25 -->
+<section>
+<h2>25. Reset List</h2>
+<button onclick="location.reload()">Reset</button>
+</section>
+
+<!-- 26 -->
+<section>
+<h2>26. Checkbox List</h2>
+<input type="checkbox">A
+<input type="checkbox">B
+</section>
+
+<!-- 27 -->
+<section>
+<h2>27. Select Multiple</h2>
+<input type="checkbox">One
+<input type="checkbox">Two
+</section>
+
+<!-- 28 -->
+<section>
+<h2>28. Selected Count</h2>
+<button onclick="alert(document.querySelectorAll('input[type=checkbox]:checked').length)">Count</button>
+</section>
+
+<!-- 29 -->
+<section>
+<h2>29. Enable Button</h2>
+<input type="checkbox" onchange="btn.disabled=false"> Agree
+<button id="btn" disabled>Submit</button>
+</section>
+
+<!-- 30 -->
+<section>
+<h2>30. Clear Selection</h2>
+<button onclick="document.querySelectorAll('input').forEach(i=>i.checked=false)">Clear</button>
+</section>
+
+<!-- 31–40 -->
+<section>
+<h2>31–40. Form Validation</h2>
+<form onsubmit="alert('Submitted');return false">
+<input required placeholder="Name">
+<input type="password" id="pwd" onkeyup="strength.textContent=pwd.value.length>5?'Strong':'Weak'">
+<span id="strength"></span>
+<button>Submit</button>
+</form>
+</section>
+
+<!-- 41 -->
+<section>
+<h2>41. Render Cards</h2>
+<div>Card</div>
+</section>
+
+<!-- 42 -->
+<section>
+<h2>42. Pass Data</h2>
+<button onclick="alert('Data Passed')">Click</button>
+</section>
+
+<!-- 43 -->
+<section>
+<h2>43. Delete Card</h2>
+<div onclick="this.remove()">Delete Me</div>
+</section>
+
+<!-- 44 -->
+<section>
+<h2>44. Highlight Card</h2>
+<div onclick="this.style.border='2px solid red'">Select</div>
+</section>
+
+<!-- 45 -->
+<section>
+<h2>45. Confirm Delete</h2>
+<div onclick="if(confirm('Delete?'))this.remove()">Confirm</div>
+</section>
+
+<!-- 46 -->
+<section>
+<h2>46. Store LocalStorage</h2>
+<button onclick="localStorage.setItem('name','JS')">Save</button>
+</section>
+
+<!-- 47 -->
+<section>
+<h2>47. Load LocalStorage</h2>
+<button onclick="alert(localStorage.getItem('name'))">Load</button>
+</section>
+
+<!-- 48 -->
+<section>
+<h2>48. Update Storage</h2>
+<button onclick="localStorage.setItem('count',1)">Update</button>
+</section>
+
+<!-- 49 -->
+<section>
+<h2>49. Clear Storage</h2>
+<button onclick="localStorage.clear()">Clear</button>
+</section>
+
+<!-- 50 -->
+<section>
+<h2>50. List + Search</h2>
+<input onkeyup="filterList(this.value)">
+<ul id="combo"><li>HTML</li><li>JS</li></ul>
+</section>
+
+<script>
+function selectItem(el){
+ document.querySelectorAll('li').forEach(i=>i.style.background='');
+ el.style.background='yellow';
+}
+function openDrop(id){
+ document.getElementById('d1').style.display='none';
+ document.getElementById('d2').style.display='none';
+ document.getElementById(id).style.display='block';
+}
+function filterList(v){
+ document.querySelectorAll('li').forEach(li=>{
+  li.style.display=li.textContent.toLowerCase().includes(v.toLowerCase())?'':'none';
+ });
+}
+function sortList(){
+ let items=[...fList.children].sort((a,b)=>a.textContent.localeCompare(b.textContent));
+ items.forEach(i=>fList.append(i));
+}
+function reverseList(){
+ [...fList.children].reverse().forEach(i=>fList.append(i));
+}
+</script>
+
+</body>
+</html>
